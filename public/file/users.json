@@ -1,0 +1,7 @@
+{
+    "users": [
+      { "username": "admin", "password": "123456", "token":"dasfasfasdfs12132211233112" },
+      { "username": "user", "password": "123456", "token":"dasfasfas1312fas1211321af31" },
+      { "username": "test", "password": "123456", "token":"dasfasfdafdsaf12af13132112131"}
+    ]
+  }

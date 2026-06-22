@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1750036370308,
+    "name": "日志-平台问题/ 任务/需求清单-协同BUG/需求地址",
+    "content": "https://docs.google.com/spreadsheets/d/13qHoFLNMtsiSzKHLZiUsdAQegJAloC5jI0DvN69fhcA/edit?gid=1345634553#gid=1345634553  日志\nhttps://docs.google.com/spreadsheets/d/1RPRYC4g37ABZk_bE34h9KPKxxx7FetzO/edit?gid=1600679170#gid=1600679170  平台问题/ 任务/需求清单\nhttps://jira.luckyfeature.com/projects/GAM/issues/GAM-23?filter=allopenissues Lmf 123456   协同BUG/需求地址",
+    "time": "2025-09-09 18:06:17",
+    "sort": 0
+  },
+  {
+    "id": 16,
+    "name": "代理平台地址跳转",
+    "content": "http://st-agent.externalfeature.com/   st平台  admin  123456 / vue001  123456\nhttp://st-agent.externalfeature.com/login?url=192.168.0.28:8821   st平台指定小卷API-api接口\nhttp://st-agent.externalfeature.com/login?url=192.168.0.197:8821  st平台指定 KK-api接口\n\nhttps://sit-02-agent.luckyfeature.com/login     sit-02平台\nhttps://sit-02-agent.luckyfeature.com/login?url=192.168.0.28:8821     sit-02平台指定小卷API-api接口\nhttps://sit-02-agent.luckyfeature.com/login?url=192.168.0.197:8821     sit-02平台指定 KK-api接口\n\nhttps://uat-01-agent.luckyfeature.com/login   uat  平台\nhttps://uat-01-agent.luckyfeature.com/login?url=192.168.0.28:8821     uat 平台指定小卷API-api接口\nhttps://uat-01-agent.luckyfeature.com/login?url=192.168.0.197:8821     uat 平台指定 KK-api接口\n\nhttp://192.168.0.37:8080/login?url=192.168.0.28:8821    本地环境指定小卷-api接口\nhttp://192.168.0.37:8080/login?url=192.168.0.197:8821  本地环境指定KK-api接口\nhttp://192.168.0.37:8080/login?url=http://st-gateway-agent.externalfeature.com   本地平台指定st-api接口\nhttp://192.168.0.37:8080/login?url=https://sit-02-gateway-agent.luckyfeature.com 本地平台指定sit-02-api接口\nhttp://192.168.0.37:8080/login?url=https://uat-01-gateway-agent.luckyfeature.com   本地平台指定uat-api接口\nhttp://192.168.0.37:8080/login?url=https://st-gateway-agent.gmbet.com   本地平台指定生产-api接口",
+    "time": "2026-01-09 17:18:46",
+    "sort": 1
+  },
+  {
+    "id": 15,
+    "name": "总控平台地址跳转",
+    "content": "http://st-control.externalfeature.com/  st平台   vue01   123456  /   zuhe001  （租户） zuhe001  \nhttp://st-control.externalfeature.com/login?url=192.168.0.28:8831    st平台 指定小卷APi-接口\nhttp://st-control.externalfeature.com/login?url=192.168.0.197:8831    st平台指定KK APi-接口\n\nhttps://sit-02-control.luckyfeature.com/#/login   sit-02平台\nhttps://sit-02-control.luckyfeature.com/#/login?url=192.168.0.28:8831   sit-02平台指定小卷APi-接口\nhttps://sit-02-control.luckyfeature.com/#/login?url=192.168.0.197:8831  sit-02平台指定KK APi-接口\n\nhttps://uat-01-control.luckyfeature.com/#/login   uat 平台\nhttps://uat-01-control.luckyfeature.com/#/login?url=192.168.0.28:8831   uat 平台指定小卷APi-接口\nhttps://uat-01-control.luckyfeature.com/#/login?url=192.168.0.197:8831   uat 平台指定KK APi-接口\n\nhttp://192.168.0.37:8081/login?url=192.168.0.28:8831    本地平台指定小卷API-接口\nhttp://192.168.0.37:8081/login?url=192.168.0.197:8831   本地平台指定KK-API-接口\nhttp://192.168.0.37:8081/login?url=http://st-gateway-control.externalfeature.com  本地平台指定st-API-接口\nhttp://192.168.0.37:8081/login?url=https://sit-02-gateway-control.luckyfeature.com   本地平台指定sit-02-API-接口\nhttp://192.168.0.37:8081/login?url=https://uat-01-gateway-control.luckyfeature.com  本地平台指定uat-API-接口\nhttp://192.168.0.37:8081/login?url=https://st-gateway-control.gmbet.com  本地平台指定生产API-接口",
+    "time": "2026-01-09 17:19:14",
+    "sort": 1
+  },
+  {
+    "id": 1751695223999,
+    "name": "总控-生产正式环境",
+    "content": "https://st-control.gmbet.com/",
+    "time": "2025-07-05 14:00:23",
+    "sort": 2
+  },
+  {
+    "id": 1751696643942,
+    "name": "代理-生产正式环境",
+    "content": "http://st-agent.gmbet.com/#/login",
+    "time": "2025-07-05 14:24:03",
+    "sort": 2
+  },
+  {
+    "id": 1,
+    "name": "总控-接口文档",
+    "content": "http://st-api-control.externalfeature.com/doc.html  开发环境接口文档\nhttp://192.168.0.197:8832/doc.html KK本地接口文档\nhttp://192.168.0.28:8832/doc.html 小卷本地接口文档",
+    "time": "2025-09-09 09:57:34",
+    "sort": 3
+  },
+  {
+    "id": 2,
+    "name": "代理-接口文档",
+    "content": "http://st-api-agent.externalfeature.com/doc.html  开发环境接口文档\nhttp://192.168.0.197:8822/doc.html  KK本地接口文档\nhttp://192.168.0.28:8822/doc.html  小卷本地接口文档",
+    "time": "2025-09-15 17:35:31",
+    "sort": 3
+  },
+  {
+    "id": 10,
+    "name": "git地址",
+    "content": "http://gitlab.luckyfeature.com/groups/game-platform/-/issues      账号 vue01   密码  limeifeng!         邮箱vue01@luckyfeature.com",
+    "time": "2025-09-09 10:02:39",
+    "sort": 3
+  },
+  {
+    "id": 8,
+    "name": "deepseek地址",
+    "content": "https://chat.deepseek.com/a/chat/s/6f8b719e-de44-4ea9-b733-e72107e44ca2      limeifeng123",
+    "time": "2025-08-08 09:46:56",
+    "sort": 11
+  },
+  {
+    "id": 12,
+    "name": "jenkins地址",
+    "content": "https://jenkins-cluster.luckyfeature.com/job/st-cloud-new/   账号：xj  密码：Xiaoj~!@098",
+    "time": "2025-06-03 11:44:11",
+    "sort": 15
+  },
+  {
+    "id": 6,
+    "name": "本地原型地址",
+    "content": "file:///D:/%E5%86%85%E7%BD%91%E6%8E%A5%E5%8F%97/%E9%83%91%E5%87%AF-%E7%AD%96%E5%88%92/ax%E5%90%8E%E5%8F%B0/ax%E5%90%8E%E5%8F%B0/index.html#id=6me5k2&p=%E6%89%80%E6%9C%89%E7%8E%A9%E5%AE%B6",
+    "time": "2025-09-09 18:02:03",
+    "sort": 23
+  },
+  {
+    "id": 1751507467278,
+    "name": "新IP原型地址",
+    "content": "http://192.168.0.67:81/#id=ujbl4c&p=%E9%80%89%E6%8B%A9%E9%AA%8C%E8%AF%81%E6%96%B9%E5%BC%8F&g=1\n\nhttp://192.168.0.18:81/#id=dulspz&p=%E7%82%B9%E6%8E%A7%E5%88%97%E8%A1%A8",
+    "time": "2026-01-13 13:44:13",
+    "sort": 24
+  },
+  {
+    "id": 1757145467466,
+    "name": "git-删除某次提交",
+    "content": "方法一：适用于删除中间某次提交，不留下记录\n1、找到你想删除的提交的前一个提交的哈希值hash\n2、git rebase -i   f4e5d6a\n# 或者如果想删除最近的3个提交，可以\n# git rebase -i HEAD~3\n3、弹窗编辑器修改指令\npick改为drop\n4、保存关闭编辑器\nesc 然后输入：wq , 退出编辑器\n5、强制推送\ngit push origin 分支 --force-with-lease\n# 使用 --force-with-lease 比 --force 更安全\n\n方法二：使用 git revert 创建反向提交，更安全 （还原此版本做出的提交）有记录\n1、执行 revert命令\ngit revert a1b2c3d\n2、解决冲突\n3、推送。因为这里是添加新的提交，所以不需要强制推送\ngit psuh origin  <分支>\n\n方法三：重置到某个提交（适用于删除最新的一些提交）无留下记录\n1、执行reset命令\ngit reset --hard f4e5d6a\n2、强制提交\ngit push origin <分支> --force-with-lease\n\n\n",
+    "time": "2025-09-06 15:57:47",
+    "sort": 27
+  },
+  {
+    "id": 1754028038462,
+    "name": "iKuuuVPN",
+    "content": "https://ikuuu.ch/user           lmf         lmf!1yudia!d@ad.du1",
+    "time": "2025-09-09 10:04:02",
+    "sort": 27
+  },
+  {
+    "id": 1751687078335,
+    "name": "开箱即用的中后台前端/设计解决方案 (原 Vue Antd Admin Vue3 版本)",
+    "content": "https://github.com/stepui/stepin-template",
+    "time": "2025-07-05 11:44:38",
+    "sort": 30
+  },
+  {
+    "id": 1754535196612,
+    "name": "googel",
+    "content": "1609646170  data.records.records",
+    "time": "2025-08-07 10:53:16",
+    "sort": 31
+  },
+  {
+    "id": 1754622174553,
+    "name": "游戏地址",
+    "content": "http://st-member.externalfeature.com/  dev环境\nhttps://www.gmbet.com/   生产环境\nhttps://sit-member.gmbet.com/   测试环境/预发布环境",
+    "time": "2025-08-27 15:25:12",
+    "sort": 32
+  },
+  {
+    "id": 1760075957025,
+    "name": "lmf1",
+    "content": "lmf1 123456 \n10495988181@qq.com ",
+    "time": "2025-10-10 13:59:17",
+    "sort": 0
+  }
+]

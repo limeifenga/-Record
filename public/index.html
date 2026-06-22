@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>记事本1.0-最帅男人开发</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="./img/icon.png" type="images/png" />
+    <!-- Element Plus 样式 -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/element-plus/dist/index.css"
+    />
+    <script src="https://unpkg.com/vue@3"></script>
+    <script src="https://unpkg.com/element-plus"></script>
+    <script src="//unpkg.com/@element-plus/icons-vue"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.26/mammoth.browser.min.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="layout-page">
+        <el-card class="layout-footer" v-if="loginShow">
+          <form @submit.prevent="login">
+            <el-row :gutter="20">
+              <el-col :span="10">
+                <el-input
+                  v-model="username"
+                  placeholder="请输入用户名"
+                ></el-input>
+              </el-col>
+              <el-col :span="10">
+                <el-input
+                  v-model="password"
+                  type="password"
+                  placeholder="请输入密码"
+                ></el-input>
+              </el-col>
+              <el-col :span="4">
+                <el-button native-type="submit" type="primary" @click="login"
+                  >登录</el-button
+                >
+              </el-col>
+            </el-row>
+          </form>
+        </el-card>
+
+        <el-card class="layout-header">
+          <div class="header-area">
+            <el-tabs v-model="tabsValue" @click="tabsClick">
+              <el-tab-pane name="Details" label="详情"></el-tab-pane>
+              <el-tab-pane name="List" label="列表"></el-tab-pane>
+              <el-tab-pane name="Add" label="新增"></el-tab-pane>
+              <el-tab-pane name="File" label="阅读本地文档"></el-tab-pane>
+            </el-tabs>
+          </div>
+
+          <el-dropdown>
+            <span class="el-dropdown-link">
+              {{ usernameSession || '未登录'}}
+              <el-icon><ArrowDownBold /></el-icon>
+            </span>
+            <template #dropdown v-if="usernameSession">
+              <el-dropdown-menu>
+                <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </el-card>
+
+        <div class="layout-content">
+          <el-card v-show="tabsValue == 'List'">
+            <!-- 搜索表单 -->
+            <div class="search-container">
+              <el-input
+                v-model="keywords"
+                size="large"
+                placeholder="输入关键词搜索"
+                style="flex: 1; min-width: 200px"
+              >
+                <template #append>
+                  <el-button type="primary" @click="searchFun">搜索</el-button>
+                </template>
+              </el-input>
+            </div>
+
+            <!-- 数据表格 -->
+            <el-table
+              :data="filteredData"
+              border
+              :row-class-name="tableRowClassName"
+              style="width: 100%; margin-top: 20px"
+            >
+              <el-table-column
+                prop="id"
+                label="id"
+                width="100"
+              ></el-table-column>
+              <el-table-column
+                prop="name"
+                label="名称"
+                width="200"
+              ></el-table-column>
+              <el-table-column prop="content" label="内容" min-width="500">
+                <template #default="scope">
+                  <div v-if="isUrl(scope.row.content)">
+                    <div
+                      class="font-12"
+                      v-for="item in renderDom(scope.row.content)"
+                    >
+                      <a :href="item?.href" target="_blank"
+                        >{{item.complete}}</a
+                      >
+                    </div>
+                  </div>
+                  <div v-else-if="isFile(scope.row.content)">
+                    <div class="font-12">
+                      {{scope.row.content}}
+                      <a
+                        href="javascript:void(0)"
+                        @click="copyText(scope.row.content)"
+                        >复制</a
+                      >
+                    </div>
+                  </div>
+                  <div v-else>
+                    <el-input
+                      v-model="scope.row.content"
+                      type="textarea"
+                      autosize
+                    />
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column prop="time" label="权重" width="200">
+                <template #default="scope">
+                  <div class="flex-justify-center">
+                    <div v-if="editSortIndex ==  scope.$index">
+                      <el-input-number
+                        size="small"
+                        v-model="scope.row.sort"
+                        placeholder="排序"
+                        :min="0"
+                        @change="handleSortChange(scope.row)"
+                      ></el-input-number>
+                      <el-tooltip
+                        class="box-item"
+                        effect="light"
+                        content="保存将对所有列表项做出的排序进行保存"
+                        placement="right"
+                      >
+                        <el-button
+                          v-if="editSortIndex == scope.$index"
+                          size="small"
+                          @click="handleSaveSort(scope.row)"
+                          type="text"
+                          size="small"
+                          >保存</el-button
+                        >
+                      </el-tooltip>
+                    </div>
+
+                    <el-tooltip
+                      v-else
+                      class="box-item"
+                      effect="light"
+                      content="点击修改排序"
+                      placement="right"
+                    >
+                      <div
+                        class="pointer link"
+                        @click="editSortIndex = scope.$index"
+                      >
+                        {{scope.row.sort}}
+                      </div>
+                    </el-tooltip>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column
+                prop="time"
+                label="时间"
+                width="200"
+              ></el-table-column>
+              <el-table-column fixed="right" label="操作" width="200">
+                <template #default="scope">
+                  <el-button
+                    link
+                    type="primary"
+                    size="small"
+                    @click="handleClick('Edit', scope)"
+                    >编辑</el-button
+                  >
+                  <el-popconfirm
+                    :title="`确定删除该条(${scope.row.name})信息吗?`"
+                    @confirm="handleClick('Delete', scope)"
+                    cancel-button-text="取消"
+                    confirm-button-text="确认"
+                  >
+                    <template #reference>
+                      <el-button link type="primary" size="small"
+                        >删除</el-button
+                      >
+                    </template>
+                  </el-popconfirm>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-card>
+
+          <!-- 新增数据表单 -->
+          <el-card v-if="formShow">
+            <el-select
+              class="mb-20"
+              v-model="selectVal"
+              size="large"
+              filterable
+              v-if="tabsValue == 'Details' || tabsValue == 'Edit'"
+              @change="changeSelect"
+              placeholder="请选择名称"
+            >
+              <el-option
+                :label="item.name"
+                v-for="item in filteredData"
+                :value="item.id"
+                :key="item.id"
+              ></el-option>
+            </el-select>
+
+            <el-form
+              :inline="true"
+              :model="formData"
+              ref="formData"
+              size="large"
+              :rules="rules"
+              label-width="100"
+            >
+              <el-row :gutter="20">
+                <el-col :span="24" class="flex-1">
+                  <el-form-item label="ID" prop="id">
+                    <el-input
+                      v-model="formData.id"
+                      disabled
+                      placeholder="创建后生成"
+                      clearable
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24" class="flex-1">
+                  <el-form-item label="更新日期" prop="time">
+                    <el-input
+                      v-model="formData.time"
+                      disabled
+                      placeholder="创建后生成"
+                      clearable
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24" class="flex-1">
+                  <el-form-item label="名称" prop="name">
+                    <el-input
+                      v-model="formData.name"
+                      placeholder="请输入名称"
+                      clearable
+                    />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24" class="flex-1">
+                  <el-form-item label="内容" prop="content">
+                    <el-input
+                      type="textarea"
+                      v-model="formData.content"
+                      placeholder="请输入内容"
+                      clearable
+                      rows="10"
+                    />
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-form>
+          </el-card>
+
+          <!-- 在线本地文档 -->
+
+          <el-card class="mb-20" v-show="tabsValue == 'File'">
+            <el-form
+              label-width="80px"
+              :model="formFile"
+              type="multipart/form-data"
+              @submit.prevent="uploadFile"
+            >
+              <el-form-item label="文档名称">
+                <el-input
+                  type="file"
+                  name="wordFile"
+                  v-model="formFile.wordFile"
+                  accept=".docx,.doc"
+                />
+              </el-form-item>
+
+              <el-form-item label="操作">
+                <el-button native-type="submit" type="primary" size="small"
+                  >上传并阅读</el-button
+                >
+              </el-form-item>
+            </el-form>
+
+            <div id="content" v-html="fileContent"></div>
+          </el-card>
+        </div>
+
+        <el-card class="layout-footer" v-if="formShow">
+          <div class="footer-area">
+            <div class="footer-left-area"></div>
+            <div class="footer-btn-area">
+              <el-button type="primary" @click="updateInfo">提交</el-button>
+            </div>
+          </div>
+        </el-card>
+      </div>
+    </div>
+
+    <script>
+      const { createApp } = Vue;
+      const app = createApp({
+        data() {
+          return {
+            loginShow: false,
+            username: "",
+            password: "",
+            fileUrl: "",
+            selectVal: "",
+            scopeIndex: 0,
+            tabsValue: "List",
+            tempData: [],
+            formData: { name: "", content: "" },
+            keywords: "",
+            currentPage: 1,
+            pageSize: 10,
+            rules: {
+              name: [
+                { required: true, message: "请输入名称", trigger: "blur" },
+                {
+                  min: 2,
+                  max: 50,
+                  message: "长度在 2 到 50 个字符",
+                  trigger: "blur",
+                },
+              ],
+              content: [
+                { required: true, message: "请输入内容", trigger: "blur" },
+                { min: 2, max: 2000, message: "长度在 2 到 2000" },
+              ],
+            },
+            fileContent: "",
+            formFile: { wordFile: "" },
+            file: "",
+            usernameSession: "",
+            editSortIndex: -1, // -1未修改，其他表现修改并且有序号的index
+          };
+        },
+        watch: {
+          keywords() {
+            this.editSortIndex = -1;
+          },
+        },
+        computed: {
+          formShow() {
+            return this.tabsValue == "Add" || this.tabsValue == "Details";
+          },
+          filteredData() {
+            return this.keywords
+              ? this.tempData.filter(
+                  (item) =>
+                    item.name
+                      .toLowerCase()
+                      .includes(this.keywords.toLowerCase()) ||
+                    item.content
+                      .toLowerCase()
+                      .includes(this.keywords.toLowerCase())
+                )
+              : this.tempData;
+          },
+        },
+        methods: {
+          renderDom(content) {
+            return content
+              ?.split("\n")
+              ?.filter((item) => item)
+              .map((item) => {
+                return {
+                  href: item.split(" ")?.[0],
+                  complete: item,
+                };
+              });
+          },
+          // 排序
+          handleEditSort(index, row) {
+            this.editSortIndex = index;
+          },
+          // 数据同步
+          handleSortChange(row) {
+            let index = this.tempData.findIndex((item) => item.id === row.id);
+            this.tempData.splice(index, 1, row);
+          },
+          handleSaveSort(row) {
+            this.handleSortChange(row);
+            const data = this.tempData.sort((a, b) => a.sort - b.sort);
+            // 调用API
+            this.postApi(data);
+          },
+          copyText(text) {
+            // 创建一个临时的 textarea 元素
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed"; // 避免页面滚动
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+              // 执行复制命令
+              const success = document.execCommand("copy");
+              if (success) {
+                this.$message.success("复制成功");
+              } else {
+                throw new Error("复制失败");
+              }
+            } catch (err) {
+              this.$message.error("复制失败，请手动复制");
+            } finally {
+              // 移除临时元素
+              document.body.removeChild(textarea);
+            }
+          },
+          logout() {
+            sessionStorage.removeItem("token");
+            sessionStorage.removeItem("username");
+            this.usernameSession = "";
+            // 替换当前页面（不会在历史记录中留下记录）
+            location.replace(location.pathname);
+          },
+          async login() {
+            try {
+              const response = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  username: this.username,
+                  password: this.password,
+                }),
+              });
+
+              const result = await response.json();
+              if (result.success) {
+                this.$message.success("登录成功");
+                sessionStorage.setItem("token", result.data.token);
+                sessionStorage.setItem("username", result.data.username);
+                this.usernameSession = result.data.username;
+                this.loginShow = false;
+                this.readInfo();
+              } else {
+                this.$message.error("登录失败");
+              }
+            } catch (error) {
+              this.$message.error("登录失败");
+            }
+          },
+          async uploadFile(event) {
+            const formData = new FormData(event.target);
+
+            if (!this.formFile.wordFile) {
+              this.$message.error("请选择文件");
+              return;
+            }
+            try {
+              const response = await fetch("/api/convert", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+                },
+                body: formData,
+              });
+              const html = await response.json();
+              this.fileContent = html.data.html;
+            } catch (error) {
+              console.error(error);
+              this.fileContent = "文档转换失败";
+            }
+          },
+
+          getUrl(content) {
+            return content.split(" ")[0];
+          },
+          // 定义 URL 判断方法
+          isUrl(content) {
+            const urlPattern = /^(http|https):/;
+            return urlPattern.test(content);
+          },
+          isFile(content) {
+            const urlPattern = /^(file):/;
+            return urlPattern.test(content);
+          },
+          handleClick(type, scope) {
+            this.PageType = type;
+            console.log("点击了表格行");
+            switch (type) {
+              case "Edit":
+                console.log("编辑");
+                this.tabsValue = "Details";
+                this.scopeIndex = scope.$index;
+                this.selectVal = scope.row.id;
+                this.formData = { ...this.filteredData[scope.$index] };
+                break;
+              case "Delete":
+                console.log("删除");
+                this.deleteData(scope.row.id);
+
+                break;
+              default:
+                break;
+            }
+          },
+          tabsClick() {
+            console.log("点击了标签页");
+            this.PageType = this.tabsValue;
+            switch (this.tabsValue) {
+              case "List":
+                console.log("点击了列表");
+                break;
+              case "Details":
+                this.selectVal = this.filteredData[0].id;
+                this.formData = { ...this.filteredData[0] };
+                break;
+              case "Add":
+                console.log("Add");
+                this.selectVal = "";
+                this.formData = {
+                  id: "",
+                  name: "",
+                  content: "",
+                  time: "",
+                  sort: 0,
+                };
+                break;
+            }
+          },
+          changeSelect(id) {
+            this.formData = {
+              ...this.filteredData[
+                this.filteredData.findIndex((item) => item.id == id)
+              ],
+            };
+            this.selectVal = id;
+          },
+          tableRowClassName({ row, rowIndex }) {
+            if (rowIndex % 3 == 1) {
+              return "warning-row";
+            } else if (rowIndex % 2 == 1) {
+              return "success-row";
+            }
+            return "";
+          },
+          getStatus(res) {
+            if (res.status == 401) {
+              this.loginShow = true;
+              this.$message.error("未登录");
+            } else {
+              this.loginShow = false;
+            }
+          },
+          async readInfo() {
+            try {
+              const res = await fetch("/api/info", {
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+                },
+                method: "GET",
+              });
+              const data = await res.json();
+              this.tempData = data.data || [];
+              this.editSortIndex = -1;
+              // 401
+              this.getStatus(res);
+            } catch (error) {
+              console.error("读取数据失败:", error);
+            }
+          },
+          // 数据删除
+          async deleteData(id) {
+            const index = this.filteredData.findIndex((item) => item.id == id);
+            let newData = [...this.filteredData];
+            newData.splice(index, 1);
+            // 调用API
+            this.postApi(newData);
+          },
+          // 更新数据
+          updateInfo() {
+            this.$refs.formData.validate((status) => {
+              if (status) {
+                const isOldId = ["Details", "Edit"].includes(this.PageType);
+
+                const newItem = {
+                  id: isOldId ? this.formData.id : new Date().getTime(),
+                  name: this.formData.name,
+                  content: this.formData.content,
+                  time: new Date()
+                    .toLocaleString("zh-CN", {
+                      year: "numeric",
+                      month: "2-digit",
+                      day: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit",
+                      hour12: false,
+                    })
+                    .replace(/\//g, "-"),
+                  sort: this.formData.sort,
+                };
+
+                let data = [];
+                // 是否修改
+                if (isOldId) {
+                  data = [...this.tempData];
+                  const index = data.findIndex(
+                    (item) => item.id == this.selectVal
+                  );
+                  data.splice(index, 1, newItem);
+                } else {
+                  data = [...this.tempData, newItem];
+                }
+                // 调用API
+                this.postApi(data);
+              }
+            });
+          },
+          // 调用API
+          async postApi(data) {
+            try {
+              const res = await fetch("/api/info", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+                },
+                body: JSON.stringify(data),
+              }).then((res) => {
+                return res.json();
+              });
+
+              if (res.success) {
+                ElementPlus.ElNotification({
+                  title: "成功",
+                  message: res.data.message || "This is a success message",
+                  type: "success",
+                  position: "top-left",
+                });
+              }
+
+              await this.readInfo();
+              if (this.PageType == "Add") {
+                this.formData = { name: "", content: "" };
+                try {
+                  await this.$confirm(
+                    "数据添加成功，还有继续添加吗？",
+                    "继续确认",
+                    {
+                      confirmButtonText: "确定",
+                      cancelButtonText: "取消",
+                      type: "warning",
+                    }
+                  );
+                  this.$message.info("继续添加");
+                } catch (error) {
+                  this.tabsValue = "List";
+                }
+              } else if (this.PageType == "Edit") {
+                this.tabsValue = "List";
+              }
+            } catch (error) {
+              console.error("操作失败:", error);
+            }
+          },
+          searchFun() {
+            this.readInfo();
+            this.editSortIndex = -1;
+          },
+        },
+        mounted() {
+          this.readInfo();
+          this.usernameSession = sessionStorage.getItem("username");        
+        },
+      });
+
+      app.use(ElementPlus);
+      app.mount("#app");
+
+      
+    </script> 
+  </body>
+</html>
